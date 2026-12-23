@@ -263,4 +263,35 @@ Code0 did not automatically make the final implementation changes; development d
 
 ## Author
 
-Developed as a MERN stack project to demonstrate full-stack web development, REST API development, database integration, validation and authentication.
+## Screenshots
+
+### Student Hub
+![Student Hub](screenshots/Student%20Hub.png)
+
+### Event Cards
+![Event Cards](screenshots/Event%20Cards.png)
+
+### Admin Login
+![Admin Login](screenshots/Admin%20Login.png)
+
+### Admin Dashboard
+![Admin Dashboard](screenshots/Admin%20Dashboard.png)
+
+### Create Event
+![Create Event](screenshots/Create%20Event.png)
+
+### Edit Event
+![Edit Event](screenshots/Edit%20Event.png)
+
+### Student Registration
+![Student Registration](screenshots/Student%20Registration.png)
+
+### Registered Students
+![Registered Students](screenshots/Registered%20Students.png)
+
+### Filter Results
+![Filter Result One](screenshots/Filter%20Result%20One.png)
+![Filter Result Two](screenshots/Filter%20Result%20Two.png)
+
+### MongoDB Database
+![MongoDB Database](screenshots/MongoDB%20Database.png)
