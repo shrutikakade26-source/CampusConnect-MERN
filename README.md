@@ -1,4 +1,3 @@
-
 # CampusConnect – College Event & Club Management System
 
 CampusConnect is a MERN stack web application designed to simplify college event management. It allows students to explore campus events and register for them, while administrators can securely manage events and student registrations.
@@ -70,6 +69,51 @@ CampusConnect-MERN/
 └── README.md
 ```
 
+## Application Architecture
+
+CampusConnect follows a client-server architecture.
+
+### Architecture Overview
+
+```text
+        STUDENT / ADMIN
+               |
+               v
+       REACT FRONTEND
+         (Vite + CSS)
+               |
+               v
+        API COMMUNICATION
+          (REST API)
+               |
+               v
+       EXPRESS + NODE.JS
+               |
+       -------------------
+       |        |        |
+       v        v        v
+   AUTH     VALIDATION  ERROR
+ MIDDLEWARE   UTILITY  HANDLER
+       |        |        |
+       -------------------
+               |
+               v
+         MONGOOSE MODELS
+               |
+               v
+           MONGODB
+```
+
+### Main Components
+
+- **Frontend:** React components handle the user interface, event browsing, admin operations and student registration.
+- **API Layer:** Communicates with the backend using HTTP requests.
+- **Backend:** Express.js handles API routes and application logic.
+- **Authentication:** JWT middleware protects administrator operations.
+- **Validation:** Validates incoming event data before processing.
+- **Database:** MongoDB stores event information and student registrations through Mongoose.
+- **Error Handling:** Centralized middleware handles backend errors.
+
 ## Requirements
 
 - Node.js 18 or later
@@ -81,7 +125,7 @@ CampusConnect-MERN/
 ### 1. Clone the repository
 
 ```bash
-git clone <YOUR_GITHUB_REPOSITORY_URL>
+git clone https://github.com/shrutikakade26-source/CampusConnect-MERN.git
 cd CampusConnect-MERN
 ```
 
@@ -109,12 +153,23 @@ Open a second terminal:
 ```bash
 cd client
 npm install
+```
+
+Create a `client/.env` file using `client/.env.example`.
+
+Set the following variable for local development:
+
+```env
+VITE_API_URL=http://localhost:5000/api
+```
+
+Start the frontend:
+
+```bash
 npm run dev
 ```
 
 Frontend URL: `http://localhost:5173`
-
-Create a client/.env file using client/.env.example. Set VITE_API_URL=http://localhost:5000/api for local development.
 
 ## Authentication and Authorization
 
@@ -173,6 +228,38 @@ The frontend production build has been verified successfully.
 - Automated integration tests for authentication and API routes.
 - Improved accessibility and user experience.
 - Deployment to a cloud hosting platform.
+
+## AI Development Experience – Code0
+
+Code0, a VS Code AI development extension, was used during the development process to review the application, identify potential issues and improve code quality.
+
+### Code0 Development Activities
+
+**1. Backend Architecture and Security Review**
+- Used Code0 to review Express routes, Mongoose models, validation utilities and error-handling middleware.
+- Independently examined the backend implementation and authentication protections.
+- Outcome: Identified security considerations, validation gaps and opportunities to improve backend maintainability.
+
+**2. Frontend Functionality and UI Review**
+- Used Code0 to review React components, API communication and frontend functionality.
+- Independently tested the application's main workflows.
+- Outcome: Identified potential improvements in state management, loading states, error feedback and accessibility.
+
+**3. Validation and Authentication Review**
+- Used Code0 to examine frontend and backend validation consistency and authentication/authorization implementation.
+- Independently tested event date and status validation, admin login and protected operations.
+- Outcome: Reviewed validation rules and identified additional edge cases and authentication tests worth considering.
+
+**4. Backend Testing and Edge-Case Review**
+- Used Code0 to assess the existing backend validation tests and identify missing test scenarios.
+- Independently ran the backend test suite.
+- Outcome: Identified opportunities for additional route-level, authentication and edge-case testing. The existing backend test suite passed 20 tests.
+
+### Independent Verification
+
+Code0 was used as an assistance and review tool. Its suggestions were evaluated independently. Application behavior, backend tests and frontend production build were checked separately.
+
+Code0 did not automatically make the final implementation changes; development decisions and verification were handled independently.
 
 ## Author
 
