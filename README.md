@@ -69,6 +69,7 @@ CampusConnect-MERN/
 │   └── package.json
 │
 └── README.md
+└── CODE0_DEVELOPMENT.md
 ```
 
 ## Application Architecture
@@ -271,6 +272,10 @@ Code0 was used as an assistance and review tool. Its suggestions were evaluated 
 Code0 did not automatically make the final implementation changes; development decisions and verification were handled independently.
 
 ## Author
+
+**Shruti Dattatray Kakade**
+
+GitHub: https://github.com/shrutikakade26-source
 
 ## Screenshots
 
