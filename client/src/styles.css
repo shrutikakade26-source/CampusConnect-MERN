@@ -1,0 +1,88 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{font-family:'DM Sans',sans-serif;color:#1e2340;background:#f6f7fb;font-synthesis:none}*{box-sizing:border-box}body{margin:0}.shell{max-width:1160px;margin:auto;padding:0 34px}.topbar{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e9eaf1}.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:#222743;font-family:Manrope;font-weight:800;font-size:19px;line-height:1.05}.brand-icon{width:40px;height:40px;border-radius:13px;background:#6556d9;color:white;display:grid;place-items:center}.brand-accent{color:#6556d9}.brand small{display:block;font:700 9px 'DM Sans';letter-spacing:1.5px;color:#9a9cb0;margin-top:5px}.top-right{font-size:12px;color:#777b91}.live-dot{display:inline-block;width:7px;height:7px;background:#36b78a;border-radius:50%;margin-right:7px}.hero{padding:52px 0 34px;display:flex;align-items:flex-end;justify-content:space-between}.eyebrow{display:flex;align-items:center;gap:7px;color:#6556d9;font-size:10px;font-weight:700;letter-spacing:1.5px}.hero h1{font:800 clamp(38px,5vw,57px)/1.12 Manrope;margin:15px 0 12px;letter-spacing:-2px}.hero h1 span{color:#6556d9}.hero p,.section-head p{color:#85889c;margin:0;font-size:14px}.primary-btn{border:0;background:#6556d9;color:white;padding:13px 18px;border-radius:10px;font:700 13px 'DM Sans';display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;box-shadow:0 7px 16px #6556d927}.primary-btn:hover{background:#5143c1}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;margin:12px 0 47px}.stat-card{background:white;border:1px solid #ececf3;border-radius:14px;padding:20px;display:flex;align-items:center;gap:15px}.stat-icon{width:43px;height:43px;border-radius:12px;display:grid;place-items:center}.stat-icon svg{width:19px}.purple{background:#f0edff;color:#6556d9}.blue{background:#eaf3ff;color:#4386d8}.green{background:#e6f8f1;color:#2ca77c}.stat-card small{display:block;font-size:9px;letter-spacing:1px;color:#9295a8;font-weight:700}.stat-card strong{display:block;font:800 25px Manrope;margin-top:4px}.section-head{display:flex;align-items:end;justify-content:space-between}.section-head h2{font:800 23px Manrope;margin:0 0 6px}.section-head p{font-size:13px}.count{font-size:10px;letter-spacing:1px;color:#9295a8;font-weight:700}.toolbar{display:flex;gap:12px;margin:20px 0 22px}.search{background:white;border:1px solid #e8e9f0;border-radius:9px;padding:0 13px;display:flex;align-items:center;gap:9px;flex:1;color:#9295a8}.search input{border:0;outline:0;padding:13px 0;width:100%;font:13px 'DM Sans';color:#242944}.toolbar select,.field input,.field select,.field textarea{border:1px solid #e5e6ee;background:white;border-radius:8px;padding:12px;font:13px 'DM Sans';color:#353952;outline-color:#8276e8}.toolbar select{min-width:160px}.event-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.event-card{background:white;border:1px solid #e9eaf1;border-radius:14px;overflow:hidden;transition:.2s}.event-card:hover{transform:translateY(-3px);box-shadow:0 12px 30px #2227430d}.event-banner{height:112px;padding:15px;display:flex;justify-content:space-between;align-items:flex-start;background:linear-gradient(120deg,#e9e5ff,#f5f2ff)}.event-banner span{background:#ffffffc9;padding:6px 9px;border-radius:20px;font-size:10px;font-weight:700;color:#6556d9}.event-banner.cultural{background:linear-gradient(120deg,#ffe8ed,#fff4f5)}.event-banner.cultural span{color:#d45a78}.event-banner.sports{background:linear-gradient(120deg,#e0f5eb,#f2fbf6)}.event-banner.sports span{color:#27966b}.event-banner.workshop{background:linear-gradient(120deg,#e1f1ff,#f4f9ff)}.event-banner.workshop span{color:#3f83c7}.event-banner.other{background:linear-gradient(120deg,#fff0dc,#fff8ef)}.event-banner.other span{color:#bd7b2c}.date-tile{width:48px;height:53px;background:white;border-radius:9px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 4px 12px #2227430c}.date-tile b{font:800 20px Manrope}.date-tile small{font-size:9px;color:#85889c;font-weight:700}.event-content{padding:16px}.event-status{font-size:9px;text-transform:uppercase;letter-spacing:1px;color:#35a77c;font-weight:700}.event-content h3{font:800 17px Manrope;margin:7px 0}.description{font-size:12px;color:#888b9e;line-height:1.5;min-height:36px;margin:0 0 13px}.meta{display:grid;gap:8px;border-top:1px solid #f0f0f4;padding-top:12px;color:#777b90;font-size:11px}.meta span{display:flex;align-items:center;gap:7px}.card-actions{display:flex;align-items:center;gap:7px;margin-top:16px}.outline-btn{border:1px solid #dedbf8;background:#f8f7ff;color:#5d50c8;padding:9px 10px;border-radius:8px;font:700 11px 'DM Sans';cursor:pointer;flex:1}.icon-btn{width:34px;height:34px;border:1px solid #ececf2;border-radius:8px;background:white;color:#777b90;display:grid;place-items:center;cursor:pointer}.icon-btn:hover{background:#f5f4ff;color:#6556d9}.icon-btn.danger:hover{background:#fff1f1;color:#d64e59}.empty{background:white;border:1px dashed #dcddea;border-radius:14px;text-align:center;padding:52px 20px;color:#8c8fa2}.empty h3{color:#282d49;font:700 18px Manrope;margin:12px 0 6px}.empty p{font-size:13px;margin:0 0 18px}.notice,.error{padding:12px 15px;border-radius:9px;margin:-25px 0 25px;font-size:12px;display:flex;justify-content:space-between}.notice{background:#e9f8f1;color:#247c5d}.error{background:#fff0f0;color:#bd414d}.notice button,.error button{border:0;background:none;color:inherit;cursor:pointer}footer{text-align:center;color:#a0a2b2;font-size:11px;padding:55px 0 25px}footer span{padding:0 6px;color:#6556d9}.modal-backdrop{position:fixed;inset:0;background:#171a2d75;display:grid;place-items:center;padding:20px;z-index:5}.modal{width:min(540px,100%);background:white;border-radius:15px;padding:22px;box-shadow:0 25px 80px #10132a40}.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}.modal-head h2{font:800 19px Manrope;margin:0}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.form-grid.one{grid-template-columns:1fr}.field{display:grid;gap:7px;font-size:11px;font-weight:700;color:#62667d}.field input,.field select,.field textarea{width:100%;font-weight:400}.field.full,.primary-btn.full{grid-column:1/-1}.field textarea{resize:vertical}.primary-btn.full{width:100%;margin-top:4px}@media(max-width:800px){.event-grid{grid-template-columns:repeat(2,1fr)}.shell{padding:0 22px}}@media(max-width:560px){.shell{padding:0 16px}.top-right{display:none}.hero{padding:36px 0 27px;align-items:flex-start;gap:20px;flex-direction:column}.hero h1{font-size:42px}.stats{gap:8px;margin-bottom:34px}.stat-card{padding:12px 9px;gap:8px}.stat-icon{width:32px;height:32px}.stat-card small{font-size:7px}.stat-card strong{font-size:20px}.event-grid{grid-template-columns:1fr}.toolbar{flex-direction:column}.toolbar select{height:43px}.form-grid{grid-template-columns:1fr}.field.full,.primary-btn.full{grid-column:auto}.section-head h2{font-size:20px}}
+
+.registration-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.registration-event-info {
+  padding: 14px;
+  border-radius: 12px;
+  background: #f5f3ff;
+}
+
+.registration-event-info h3 {
+  margin: 0 0 10px;
+}
+
+.registration-event-info p {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0;
+  font-size: 13px;
+}
+
+.registration-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 350px;
+  overflow-y: auto;
+}
+
+.registration-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid #e8e8ee;
+  border-radius: 12px;
+}
+
+.registration-student {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.student-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #eeeaff;
+  color: #6750a4;
+}
+
+.student-details {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.student-details strong {
+  font-size: 14px;
+}
+
+.student-details span,
+.student-details small {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: #777;
+  overflow-wrap: anywhere;
+}
+
+.registration-panel .full {
+  width: 100%;
+  justify-content: center;
+}
