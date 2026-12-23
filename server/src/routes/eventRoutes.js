@@ -1,3 +1,4 @@
+
 import jwt from 'jsonwebtoken';
 import { Router } from 'express';
 import mongoose from 'mongoose';
@@ -8,6 +9,7 @@ import {
 } from '../utils/validation.js';
 
 const router = Router();
+
 // Allow only authenticated admins.
 const protectAdmin = (req, res, next) => {
   const authHeader = req.headers.authorization;
@@ -38,7 +40,42 @@ const protectAdmin = (req, res, next) => {
   }
 };
 
+// Allow public access while identifying authenticated admins.
+const optionalAdmin = (req, res, next) => {
+  const authHeader = req.headers.authorization;
+
+  if (!authHeader) {
+    return next();
+  }
+
+  if (!authHeader.startsWith('Bearer ')) {
+    return res.status(401).json({
+      message: 'Invalid admin authorization.'
+    });
+  }
+
+  const token = authHeader.split(' ')[1];
+
+  try {
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+
+    if (decoded.role !== 'admin') {
+      return res.status(403).json({
+        message: 'Admin access required.'
+      });
+    }
+
+    req.admin = decoded;
+    next();
+  } catch {
+    return res.status(401).json({
+      message: 'Invalid or expired admin token.'
+    });
+  }
+};
+
 const invalidId = (id) => !mongoose.isObjectIdOrHexString(id);
+
 // Escape special characters in search input.
 const escapeRegex = (value) => {
   const specialCharacters = new Set([
@@ -56,7 +93,7 @@ const escapeRegex = (value) => {
 };
 
 // GET all events with validated search and filters.
-router.get('/', async (req, res, next) => {
+router.get('/', optionalAdmin, async (req, res, next) => {
   try {
     const { search, category, status } = req.query;
 
@@ -129,10 +166,17 @@ router.get('/', async (req, res, next) => {
       filter.status = status;
     }
 
-    const events = await Event.find(filter).sort({
+    const eventsQuery = Event.find(filter).sort({
       eventDate: 1,
       createdAt: -1
     });
+
+    // Hide student registration details from public visitors.
+    if (!req.admin) {
+      eventsQuery.select('-registrations');
+    }
+
+    const events = await eventsQuery;
 
     return res.json(events);
   } catch (error) {
@@ -140,17 +184,28 @@ router.get('/', async (req, res, next) => {
   }
 });
 
-// GET a single event, including its student registrations.
-router.get('/:id', async (req, res, next) => {
+// GET a single event.
+router.get('/:id', optionalAdmin, async (req, res, next) => {
   try {
     if (invalidId(req.params.id)) {
-      return res.status(400).json({ message: 'Invalid event ID.' });
+      return res.status(400).json({
+        message: 'Invalid event ID.'
+      });
     }
 
-    const event = await Event.findById(req.params.id);
+    const eventQuery = Event.findById(req.params.id);
+
+    // Hide student registration details from public visitors.
+    if (!req.admin) {
+      eventQuery.select('-registrations');
+    }
+
+    const event = await eventQuery;
 
     if (!event) {
-      return res.status(404).json({ message: 'Event not found.' });
+      return res.status(404).json({
+        message: 'Event not found.'
+      });
     }
 
     res.json(event);
@@ -189,7 +244,9 @@ router.post('/', protectAdmin, async (req, res, next) => {
 router.put('/:id', protectAdmin, async (req, res, next) => {
   try {
     if (invalidId(req.params.id)) {
-      return res.status(400).json({ message: 'Invalid event ID.' });
+      return res.status(400).json({
+        message: 'Invalid event ID.'
+      });
     }
 
     const result = validateEvent(req.body);
@@ -214,7 +271,9 @@ router.put('/:id', protectAdmin, async (req, res, next) => {
     );
 
     if (!event) {
-      return res.status(404).json({ message: 'Event not found.' });
+      return res.status(404).json({
+        message: 'Event not found.'
+      });
     }
 
     res.json(event);
@@ -227,16 +286,22 @@ router.put('/:id', protectAdmin, async (req, res, next) => {
 router.delete('/:id', protectAdmin, async (req, res, next) => {
   try {
     if (invalidId(req.params.id)) {
-      return res.status(400).json({ message: 'Invalid event ID.' });
+      return res.status(400).json({
+        message: 'Invalid event ID.'
+      });
     }
 
     const event = await Event.findByIdAndDelete(req.params.id);
 
     if (!event) {
-      return res.status(404).json({ message: 'Event not found.' });
+      return res.status(404).json({
+        message: 'Event not found.'
+      });
     }
 
-    res.json({ message: 'Event deleted successfully.' });
+    res.json({
+      message: 'Event deleted successfully.'
+    });
   } catch (error) {
     next(error);
   }
@@ -295,7 +360,10 @@ router.post('/:id/register', async (req, res, next) => {
       });
     }
 
-    return res.status(201).json(event);
+    // Do not expose student registration details in the public response.
+    return res.status(201).json({
+      message: 'Student registered successfully.'
+    });
   } catch (error) {
     next(error);
   }
@@ -304,7 +372,7 @@ router.post('/:id/register', async (req, res, next) => {
 // DELETE one student's registration without deleting the event.
 router.delete(
   '/:id/registrations/:registrationId',
-   protectAdmin,
+  protectAdmin,
   async (req, res, next) => {
     try {
       const { id, registrationId } = req.params;

@@ -143,9 +143,9 @@ export default function App() {
     ).length,
 
     registrations: allEvents.reduce(
-      (sum, event) => sum + event.registrations.length,
-      0
-    )
+  (sum, event) => sum + (event.registrations?.length ?? 0),
+  0
+)
   }), [allEvents]);
 
   // Admin login
@@ -705,7 +705,7 @@ export default function App() {
 
                   <span>
                     <Users size={15} />
-                    {event.registrations.length} registered
+                   {event.registrations?.length ?? 0} registered
                   </span>
                 </div>
 
