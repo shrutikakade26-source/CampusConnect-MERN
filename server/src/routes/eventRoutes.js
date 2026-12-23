@@ -166,18 +166,28 @@ router.get('/', optionalAdmin, async (req, res, next) => {
       filter.status = status;
     }
 
-    const eventsQuery = Event.find(filter).sort({
+    const events = await Event.find(filter).sort({
       eventDate: 1,
       createdAt: -1
     });
 
-    // Hide student registration details from public visitors.
+    // Public visitors receive counts, never student details.
     if (!req.admin) {
-      eventsQuery.select('-registrations');
+      const publicEvents = events.map((event) => {
+        const eventData = event.toObject();
+
+        eventData.registrationCount =
+          event.registrations?.length ?? 0;
+
+        delete eventData.registrations;
+
+        return eventData;
+      });
+
+      return res.json(publicEvents);
     }
 
-    const events = await eventsQuery;
-
+    // Admins receive complete registration details.
     return res.json(events);
   } catch (error) {
     next(error);
@@ -193,14 +203,7 @@ router.get('/:id', optionalAdmin, async (req, res, next) => {
       });
     }
 
-    const eventQuery = Event.findById(req.params.id);
-
-    // Hide student registration details from public visitors.
-    if (!req.admin) {
-      eventQuery.select('-registrations');
-    }
-
-    const event = await eventQuery;
+    const event = await Event.findById(req.params.id);
 
     if (!event) {
       return res.status(404).json({
@@ -208,7 +211,20 @@ router.get('/:id', optionalAdmin, async (req, res, next) => {
       });
     }
 
-    res.json(event);
+    // Public visitors receive only the registration count.
+    if (!req.admin) {
+      const eventData = event.toObject();
+
+      eventData.registrationCount =
+        event.registrations?.length ?? 0;
+
+      delete eventData.registrations;
+
+      return res.json(eventData);
+    }
+
+    // Admins receive complete registration details.
+    return res.json(event);
   } catch (error) {
     next(error);
   }

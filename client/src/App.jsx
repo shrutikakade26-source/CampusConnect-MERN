@@ -53,6 +53,10 @@ const emptyForm = {
   status: 'Upcoming'
 };
 
+// Supports both public and admin API responses.
+const getRegistrationCount = (event) =>
+  event.registrationCount ?? event.registrations?.length ?? 0;
+
 export default function App() {
   const [events, setEvents] = useState([]);
   const [allEvents, setAllEvents] = useState([]);
@@ -143,9 +147,9 @@ export default function App() {
     ).length,
 
     registrations: allEvents.reduce(
-  (sum, event) => sum + (event.registrations?.length ?? 0),
-  0
-)
+      (sum, event) => sum + getRegistrationCount(event),
+      0
+    )
   }), [allEvents]);
 
   // Admin login
@@ -166,6 +170,8 @@ export default function App() {
       setAdminEmail('');
 
       setMessage('Admin login successful.');
+
+      await loadEvents();
     } catch (err) {
       setError(err.message);
     } finally {
@@ -184,6 +190,8 @@ export default function App() {
 
     setMessage('Admin logged out successfully.');
     setError('');
+
+    loadEvents();
   }
 
   function openCreate() {
@@ -242,7 +250,6 @@ export default function App() {
       return;
     }
 
-    
     // Validate event date format and actual calendar date.
     const datePattern = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -705,7 +712,7 @@ export default function App() {
 
                   <span>
                     <Users size={15} />
-                   {event.registrations?.length ?? 0} registered
+                    {getRegistrationCount(event)} registered
                   </span>
                 </div>
 
