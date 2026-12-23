@@ -10,6 +10,8 @@ CampusConnect is a MERN stack web application designed to simplify college event
 - Filter events by category and status.
 - Register for events using name and email.
 - View event details.
+- View registration counts for individual events and   total registrations across all events.
+- Public visitors can see counts but cannot access individual student names or email addresses.
 
 ### Admin Features
 - Secure admin login using JWT authentication.
@@ -200,6 +202,7 @@ Frontend URL: `http://localhost:5173`
 | PUT | `/api/events/:id` | Admin |
 | DELETE | `/api/events/:id` | Admin |
 | POST | `/api/events/:id/register` | Public |
+| DELETE | `/api/events/:id/registrations/:registrationId` | Admin |
 
 Admin endpoints require a valid Bearer JWT.
 
@@ -228,6 +231,12 @@ The frontend production build has been verified successfully.
 - Automated integration tests for authentication and API routes.
 - Improved accessibility and user experience.
 - Deployment to a cloud hosting platform.
+
+## Known Limitations
+
+- Student registration does not require individual student accounts or login.
+- The application currently runs locally and has not been deployed to a cloud hosting platform.
+- Automated integration and end-to-end tests for complete user workflows are future improvements.
 
 ## AI Development Experience – Code0
 
@@ -269,7 +278,7 @@ Code0 did not automatically make the final implementation changes; development d
 ![Student Hub](screenshots/Student%20Hub.png)
 
 ### Event Cards
-![Event Cards](screenshots/Event%20Cards.png)
+![Event Cards](screenshots/Event%20cards.png)
 
 ### Admin Login
 ![Admin Login](screenshots/Admin%20Login.png)
